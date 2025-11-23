@@ -34,10 +34,9 @@ export default function Education() {
                         <div>
                             <h2 className="text-2xl font-semibold mt-2 mb-2">Formal Education</h2>
                             <ul className="list-disc pl-6 text-white-700">
-                                <li><strong>Naga College Foundation</strong><br></br>
-                                — BS in Information Technology 
-                                <li><strong>Leon Q. Mercado High School</strong><br></br>
-                                — General Academic Strand</li>
+                                <li><strong>Naga College Foundation — Bachelor of Science in Information Technology </strong>
+                                <li><strong>Leon Q. Mercado High School — General Academic Strand</strong>
+                                </li>
                                 </li>   
                             </ul>
 
