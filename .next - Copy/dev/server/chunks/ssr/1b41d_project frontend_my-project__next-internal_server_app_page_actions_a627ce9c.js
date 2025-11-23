@@ -1,7 +1,0 @@
-module.exports = [
-"[project]/OneDrive/Documents/project frontend/my-project/.next-internal/server/app/page/actions.js [app-rsc] (server actions loader, ecmascript)", ((__turbopack_context__, module, exports) => {
-
-}),
-];
-
-//# sourceMappingURL=1b41d_project%20frontend_my-project__next-internal_server_app_page_actions_a627ce9c.js.map

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="page">
+    <div className="page page--center">
       <div className="container-max flex flex-col gap-12">
         <header className="card">
           <h2 className="text-4xl md:text-5xl font-bold text-white-800 mb-2">Hi, Welcome to my Personal Portfolio</h2>

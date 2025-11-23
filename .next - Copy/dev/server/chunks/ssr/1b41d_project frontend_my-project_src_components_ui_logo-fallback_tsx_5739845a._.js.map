@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/Lance/OneDrive/Documents/project%20frontend/my-project/src/components/ui/logo-fallback.tsx"],"sourcesContent":["\"use client\";\r\n\r\nimport { useState } from \"react\";\r\n\r\nexport default function LogoFallback({\r\n  src,\r\n  alt = \"logo\",\r\n  fallback = \"/file.svg\",\r\n  className = \"\",\r\n}: {\r\n  src: string;\r\n  alt?: string;\r\n  fallback?: string;\r\n  className?: string;\r\n}) {\r\n  const [current, setCurrent] = useState(src);\r\n\r\n  return (\r\n    // normal <img> with onError is allowed inside a client component\r\n    <img\r\n      src={current}\r\n      alt={alt}\r\n      className={className}\r\n      onError={() => {\r\n        if (current !== fallback) setCurrent(fallback);\r\n      }}\r\n    />\r\n  );\r\n}\r\n"],"names":[],"mappings":";;;;;AAEA;AAFA;;;AAIe,SAAS,aAAa,EACnC,GAAG,EACH,MAAM,MAAM,EACZ,WAAW,WAAW,EACtB,YAAY,EAAE,EAMf;IACC,MAAM,CAAC,SAAS,WAAW,GAAG,IAAA,gRAAQ,EAAC;IAEvC,OACE,iEAAiE;kBACjE,6SAAC;QACC,KAAK;QACL,KAAK;QACL,WAAW;QACX,SAAS;YACP,IAAI,YAAY,UAAU,WAAW;QACvC;;;;;;AAGN"}}]
-}

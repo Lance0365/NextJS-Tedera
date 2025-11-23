@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Contact() {
     return (
-            <main className="page page--center">
+            <main className="page page--top">
                 <div className="container-max relative">
                 <section className="card">
                     <h1 className="text-4xl font-bold mb-4">Contact</h1>
