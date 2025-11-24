@@ -237,7 +237,7 @@
   .page.page--center > .container-max {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     text-align: center;
     gap: 1.25rem;
     width: 100%;
@@ -325,18 +325,35 @@
 
   /* Larger, centered tile style used by the Home page links */
   .card.text-center {
-    padding: 3rem 1.5rem;
-    min-height: 9rem;
+    /* Conservative size so tiles don't dominate the hero */
+    padding: 1.5rem 1rem;
+    min-height: 6.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
+    border-radius: 1rem;
+    background-color: rgba(0,0,0,0.14);
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, backdrop-filter 180ms ease;
   }
 
   .card.text-center svg {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .card.text-center h3 {
+    font-size: 1rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card.text-center:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(2,6,23,0.22);
+    background-color: rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px);
   }
 
   /* Simple helpers for slightly-off-white text tokens used in pages */
