@@ -52,6 +52,7 @@ export default function Education() {
 
                 <nav className="page-nav fixed top-20 md:top-4 md:right-20 right-4 z-40 flex flex-col md:flex-row gap-3 pointer-events-auto">
                     <Link href="/" className="btn">Home</Link>
+                    <Link href="/dashboard" className="btn">Dashboard</Link>
                     <Link href="/about" className="btn">About</Link>
                     <Link href="/hobbies" className="btn">Hobbies</Link>
                     <Link href="/contact" className="btn">Contact</Link>

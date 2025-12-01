@@ -12,18 +12,18 @@ export default function Hobbies() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="p-4 rounded-md border border-border bg-card-foreground/5">
                             <h3 className="font-semibold">Nature & Road Tripping</h3>
-                            <p className="text-sm text-white-700">Building small apps, experimenting with UI patterns, and learning new libraries.</p>
+                            <p className="text-sm text-white-700">Exploring scenic routes, national parks, and peaceful outdoor spots.</p>
                         </div>
                         <div className="p-4 rounded-md border border-border bg-card-foreground/5">
                             <h3 className="font-semibold">Watch Movies</h3>
-                            <p className="text-sm text-white-700">Playing pickup games with friends — great for teamwork and fitness.</p>
+                            <p className="text-sm text-white-700">Enjoying films across genres, from thrillers to feel-good classics.</p>
                         </div>
                         <div className="p-4 rounded-md border border-border bg-card-foreground/5">
                             <h3 className="font-semibold">Gaming</h3>
-                            <p className="text-sm text-white-700">Books on tech, productivity, and personal growth.</p>
+                            <p className="text-sm text-white-700">When feeling bored, I play games like Clash of Clans and Minecraft.</p>
                         </div>
                         <div className="p-4 rounded-md border border-border bg-card-foreground/5">
-                            <h3 className="font-semibold">Photography (casual)</h3>
+                            <h3 className="font-semibold">Photography</h3>
                             <p className="text-sm text-white-700">Capturing landscapes and everyday moments while exploring composition.</p>
                         </div>
                     </div>
@@ -31,6 +31,7 @@ export default function Hobbies() {
 
                 <nav className="page-nav fixed top-20 md:top-4 md:right-20 right-4 z-40 flex flex-col md:flex-row gap-3 pointer-events-auto">
                     <Link href="/" className="btn">Home</Link>
+                    <Link href="/dashboard" className="btn">Dashboard</Link>
                     <Link href="/about" className="btn">About</Link>
                     <Link href="/education" className="btn">Education</Link>
                     <Link href="/contact" className="btn">Contact</Link>

@@ -45,16 +45,10 @@
 
 :root {
   --radius: 0.625rem;
-  /* Background image variable — set this to a url(...) value or leave as 'none' */
   --bg-image: none;
-    /* Overlay placed on top of the background image to keep text readable.
-      Default made slightly darker for improved contrast on top of the GIF. */
     --bg-overlay: rgba(0 0 0 / 0.38);
-  /* Card hover/overlay tokens to control blending and contrast. Tweak these
-     to make hovers lighter/darker while keeping text legible on each theme. */
   --card-bg: rgba(255, 255, 255, 0.06);
   --card-border: rgba(255,255,255,0.06);
-      /* In light mode use a fully opaque white overlay for very high contrast */
       --card-hover-bg: rgba(255,255,255,1);
   --card-hover-blur: 8px;
   --background: oklch(1 0 0);
@@ -122,7 +116,6 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-  /* Dark-theme card tokens */
   --card-bg: rgba(0,0,0,0.28);
   --card-border: rgba(255,255,255,0.04);
   --card-hover-bg: rgba(0,0,0,0.36);
@@ -134,8 +127,6 @@
   }
   body {
     @apply bg-background text-foreground;
-     /* Use an overlay + image stack. The overlay keeps page text readable on busy GIFs.
-       Use background-blend-mode so the gradient mixes well with the image. */
      background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), var(--bg-image);
      background-size: cover, cover;
      background-position: center center, center center;
@@ -146,9 +137,7 @@
 }
 
 @layer components {
-  /* Reusable card used across pages */
   .card {
-    /* make cards slightly translucent so they subtly mix with the background */
     background-color: var(--card-bg);
     color: var(--color-foreground);
     border-radius: 1rem;
@@ -174,9 +163,7 @@
     -webkit-backdrop-filter: blur(var(--card-hover-blur));
   }
 
-  /* Dark mode hover adjustments */
   .dark .card {
-    /* dark theme values are provided via CSS tokens in `.dark` */
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
   }
@@ -185,7 +172,6 @@
     background-color: var(--card-hover-bg);
   }
 
-  /* Small frosted container for page navigation buttons */
   .page-nav {
     background-color: rgba(255,255,255,0.06);
     border-radius: 0.75rem;
@@ -202,7 +188,6 @@
     border-color: rgba(255,255,255,0.06);
   }
 
-  /* Primary button style */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -222,18 +207,15 @@
     box-shadow: 0 12px 28px rgba(2,6,23,0.12);
   }
 
-  /* Page container helper - center content while keeping sizes */
   .page {
     min-height: 100vh;
     padding: 3rem 1.5rem;
     display: flex;
-    /* center pages vertically by default */
     align-items: center;
     justify-content: center;
     position: relative;
   }
 
-  /* Center the inner container only when the page explicitly requests it */
   .page.page--center > .container-max {
     display: flex;
     flex-direction: column;
@@ -243,19 +225,15 @@
     width: 100%;
   }
 
-  /* Header row that contains the title and logo group */
   .edu-header-row {
     display: flex;
     align-items: center;
     gap: 1rem;
     position: relative;
-    /* Ensure there's room below the header for the logo badges so they
-       don't visually overlap the following paragraph when revealed. */
     min-height: 3.75rem;
     padding-bottom: 0.25rem;
   }
 
-  /* Logo group inline next to the header; hidden by default and revealed on header hover */
   .edu-hover-group {
     display: flex;
     gap: 0.75rem;
@@ -265,7 +243,7 @@
     opacity: 0;
     transition: opacity 180ms ease, transform 180ms ease;
     pointer-events: none;
-    position: static; /* keep the group inline so it doesn't overlap flow content */
+    position: static;
     z-index: 1;
     padding: 0.125rem;
   }
@@ -273,7 +251,7 @@
   .edu-hover-item {
     width: 5.5rem;
     height: 5.5rem;
-    border-radius: 9999px; /* circle */
+    border-radius: 9999px;
     overflow: hidden;
     box-shadow: 0 6px 14px rgba(2,6,23,0.14);
     border: 1px solid rgba(255,255,255,0.06);
@@ -283,7 +261,6 @@
     justify-content: center;
   }
 
-  /* Reveal the logos when hovering the header row or the whole card */
   .edu-header-row:hover .edu-hover-group,
   .card:hover .edu-hover-group {
     opacity: 1;
@@ -291,17 +268,12 @@
     pointer-events: auto;
   }
 
-  /* (Removed absolute positioning variant to avoid overlap with flow content.) */
-
-  /* keep hover rule harmless since group is visible by default */
-  /* reveal the logo row on card hover */
   .card:hover .edu-hover-group {
     opacity: 1;
     transform: translateY(0) scale(1);
     pointer-events: auto;
   }
 
-  /* Layout helpers used across pages */
   .container-max {
     max-width: 1100px;
     width: 100%;
