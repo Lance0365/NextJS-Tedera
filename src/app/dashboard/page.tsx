@@ -24,6 +24,20 @@ interface JwtPayload {
     iat: number;
 }
 
+// 💡 New helper function to check if the response body is likely empty
+async function hasJsonBody(response: Response) {
+    const contentType = response.headers.get("content-type");
+    const contentLength = response.headers.get("content-length");
+    
+    // Check if content-type is json AND content-length is greater than 0
+    if (contentType && contentType.includes("application/json") && contentLength !== "0") {
+        return true;
+    }
+    // For safety, assume non-empty if content-length is missing but status is OK
+    return response.ok && !contentLength;
+}
+
+
 export default function DashboardPage() {
     const router = useRouter();
 
@@ -41,7 +55,6 @@ export default function DashboardPage() {
 
         if (token) {
             try {
-                // Manually decode the token to extract the full name (or other user data)
                 const user = jwtDecode<JwtPayload>(token);
                 setFullname(user.fullname || null);
             } catch (err) {
@@ -82,8 +95,13 @@ export default function DashboardPage() {
 
             if (!response.ok) throw new Error(`Fetch failed: ${response.status}`);
 
-            const data = await response.json();
+            // 💡 FIX: Only attempt to parse JSON if we detect a body
+            let data: Position[] = [];
+            if (await hasJsonBody(response)) {
+                data = await response.json();
+            }
             setPositions(data);
+
         } catch (err: any) {
             setError(err.message || "Failed to fetch positions");
         } finally {
@@ -124,19 +142,20 @@ export default function DashboardPage() {
             }
 
             if (!res.ok) {
-                // 💡 FIX: Safely attempt to parse JSON response for error messages
                 let errorMessage = `Request failed: ${res.status}`;
-                try {
-                    const errJson = await res.json();
-                    if (errJson.message) {
-                        errorMessage = errJson.message;
+                // 💡 FIX: Safely attempt to parse JSON response for error messages
+                if (await hasJsonBody(res)) {
+                    try {
+                        const errJson = await res.json();
+                        if (errJson.message) {
+                            errorMessage = errJson.message;
+                        }
+                    } catch {
+                        // Ignore JSON parsing failure, use default status message
                     }
-                } catch {
-                    // If parsing fails (due to empty or non-JSON body), use the default status message.
                 }
                 throw new Error(errorMessage);
             }
-            // 💡 END FIX
 
             setPositionCode("");
             setPositionName("");
@@ -170,7 +189,8 @@ export default function DashboardPage() {
                 router.push("/login");
                 return;
             }
-
+            
+            // NOTE: Since delete usually returns 204 (No Content), we don't call res.json() here.
             if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
 
             fetchPositions();
@@ -188,14 +208,12 @@ export default function DashboardPage() {
     return (
         <div className="text-white">
             <div className="max-w-4xl mx-auto">
-
                 <Card className="mb-6">
                     <CardContent>
                         <h2 className="text-lg font-semibold mb-2 text-white">
                             {editingId ? "Edit Position" : "Create Position"}
                         </h2>
 
-                        {/* Refresh moved next to Create */}
                         <form
                             onSubmit={handleCreateOrUpdate}
                             className="grid grid-cols-1 md:grid-cols-3 gap-4"
@@ -219,7 +237,6 @@ export default function DashboardPage() {
                                     {editingId ? "Update" : "Create"}
                                 </Button>
 
-                                {/* NEW Refresh Button */}
                                 <Button
                                     type="button"
                                     variant="outline"
