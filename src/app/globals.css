@@ -323,9 +323,7 @@
     justify-content: center;
   }
 
-  /* Larger, centered tile style used by the Home page links */
   .card.text-center {
-    /* Conservative size so tiles don't dominate the hero */
     padding: 1.5rem 1rem;
     min-height: 6.5rem;
     display: flex;
