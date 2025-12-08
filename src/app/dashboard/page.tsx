@@ -30,7 +30,7 @@ export default function DashboardPage() {
     const [positions, setPositions] = useState<Position[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const [fullname, setFullname] = useState<string | null>(null); // State kept for potential future use, but not displayed here
+    const [fullname, setFullname] = useState<string | null>(null);
 
     const [positionCode, setPositionCode] = useState("");
     const [positionName, setPositionName] = useState("");
@@ -124,9 +124,19 @@ export default function DashboardPage() {
             }
 
             if (!res.ok) {
-                const err = await res.json().catch(() => ({}));
-                throw new Error(err.message || `Request failed: ${res.status}`);
+                // 💡 FIX: Safely attempt to parse JSON response for error messages
+                let errorMessage = `Request failed: ${res.status}`;
+                try {
+                    const errJson = await res.json();
+                    if (errJson.message) {
+                        errorMessage = errJson.message;
+                    }
+                } catch {
+                    // If parsing fails (due to empty or non-JSON body), use the default status message.
+                }
+                throw new Error(errorMessage);
             }
+            // 💡 END FIX
 
             setPositionCode("");
             setPositionName("");
@@ -178,8 +188,6 @@ export default function DashboardPage() {
     return (
         <div className="text-white">
             <div className="max-w-4xl mx-auto">
-
-                {/* Removed the redundant 'Welcome User' header previously located here */}
 
                 <Card className="mb-6">
                     <CardContent>
