@@ -6,7 +6,8 @@ export default function Home() {
       <div className="container-max flex flex-col gap-12">
         <header className="card">
           <h2 className="text-4xl md:text-5xl font-bold text-white-800 mb-2">Hi, Welcome to my Personal Portfolio</h2>
-          <p className="text-lg flex justify-center text-white-700">Explore my education, hobbies, and feel free to reach out!</p>
+          {/* Removed 'flex justify-center' as the parent 'page--center' makes the container content center-aligned, and 'text-center' is on the container */}
+          <p className="text-lg text-white-700">Explore my education, hobbies, and feel free to reach out!</p>
         </header>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -20,7 +20,8 @@ export default function LoginPage() {
         setLoading(true);
 
         try {
-            const res = await fetch(`${API_BASE}/login`, {
+            // FIX: Added '/auth' prefix to the login endpoint
+            const res = await fetch(`${API_BASE}/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username, password }),
